@@ -74,3 +74,15 @@ Hasil: `out/Kamus-Bahasa-Sambas-v{N}.pdf`.
 Kata kunci: kamus bahasa sambas, bahasa sambas, kamus sambas, kosakata
 sambas, dialek sambas, kamus bahasa daerah kalimantan barat, kamus dwibahasa,
 peribahasa sambas, unduh kamus pdf.
+
+## Website kamus
+
+Jalankan `python3 -m http.server 8080 --directory site` lalu buka http://localhost:8080.
+Folder `site/` menyertakan hasil kompilasi agar bisa langsung dihosting secara statis.
+
+Setelah mengubah `web/lib.rs` atau mengganti PDF, pasang Poppler dan Rust,
+jalankan `rustup target add wasm32-unknown-unknown` sekali, lalu `npm run build:web`.
+Skrip mengambil sampul dari halaman pertama dan indeks dari halaman kedua.
+Rust/WASM menghitung jumlah entri dan menentukan halaman untuk setiap huruf.
+Browser menampilkan PDF dengan pembaca bawaannya. Jika WASM atau pembaca
+tertanam tidak tersedia, tombol baca mengarah langsung ke file PDF.
