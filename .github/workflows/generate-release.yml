@@ -83,7 +83,7 @@ jobs:
           VERSION=$(jq -er .version out/data.json)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/Kamus-Bahasa-Sambas.pdf site/cover.jpg site/kamus.wasm site/index.html
+          git add site/Kamus-Bahasa-Sambas.pdf site/cover.jpg site/kamus.wasm site/index.html site/offline.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: PDF kamus v${VERSION}"
           git push origin HEAD:main

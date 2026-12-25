@@ -92,3 +92,27 @@ Tautan Buka PDF tetap tersedia untuk pembaca bawaan browser.
 Sitemap hanya memuat halaman buku dan PDF. URL alfabet lama dialihkan
 dengan HTTP 301 ke indeks sambasku.com melalui site/_redirects.
 Navigasi huruf dan pencarian tetap tersedia di pembaca tanpa URL lema.
+
+### Pengembangan pembaca
+
+Skill proyek [sambasku-reader](.agents/skills/sambasku-reader/SKILL.md) memuat pedoman
+refactoring dan pengukuran. `site/app.js` mengoordinasikan dialog, sedangkan
+`site/reader/` memisahkan pemuatan PDF, rendering, cache, navigasi, gesture,
+pencarian, dan penyimpanan offline. Rust menentukan halaman pertama dan
+terakhir pada setiap bentangan. Cache LRU membatasi ukuran piksel canvas
+yang disimpan hingga 24 atau 48 MiB, di luar memori internal browser dan PDF.js.
+
+- Jalankan `npm test` untuk pengujian logika dan integrasi WASM.
+- Dengan Chrome terpasang, jalankan `npm ci --prefix tests/browser` sekali
+  lalu `npm run test:browser`. Tes menyalakan server lokal sementara.
+- Setelah mengubah aset web saja, jalankan `node web/offline.mjs` dan sertakan
+  `site/offline.json` bersama perubahan. Untuk perubahan Rust atau PDF,
+  `npm run build:web` sudah menjalankan langkah ini.
+
+### Membaca offline
+
+Di HTTPS atau localhost, pembaca mencoba menyimpan edisi lengkap setelah PDF
+selesai dimuat. Gunakan koneksi aktif untuk pembukaan pertama dan tunggu
+penyimpanan selesai. Mode hemat data yang terdeteksi menonaktifkan penyimpanan.
+Service worker mengutamakan jaringan dan membuka salinan lokal saat jaringan
+gagal. Penyimpanan bergantung pada dukungan dan kuota browser.

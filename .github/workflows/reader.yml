@@ -1,0 +1,21 @@
+name: Test Kamus Reader
+on:
+  push:
+    paths: ['site/**', 'web/**', 'tests/browser/**', 'scripts/reader.test.mjs', '.github/workflows/reader.yml']
+  pull_request:
+    paths: ['site/**', 'web/**', 'tests/browser/**', 'scripts/reader.test.mjs', '.github/workflows/reader.yml']
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --prefix tests/browser --ignore-scripts
+      - run: node web/offline.mjs && git diff --exit-code -- site/offline.json
+      - run: npm test
+      - run: npm run test:browser

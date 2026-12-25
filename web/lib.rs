@@ -42,3 +42,13 @@ pub extern "C" fn first_page(page: u32, spread: bool) -> u32 {
         page
     }
 }
+
+#[no_mangle]
+pub extern "C" fn last_page(page: u32, spread: bool, total: u32) -> u32 {
+    let first = first_page(page, spread);
+    if spread && first > 1 {
+        (first + 1).min(total)
+    } else {
+        first
+    }
+}

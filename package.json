@@ -9,7 +9,8 @@
     "generate": "node scripts/generate.mjs",
     "verify": "node scripts/check-pdf.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "build:web": "sh web/build.sh"
+    "build:web": "sh web/build.sh",
+    "test:browser": "node --test tests/browser/reader.test.js"
   },
   "engines": {
     "node": ">=24"

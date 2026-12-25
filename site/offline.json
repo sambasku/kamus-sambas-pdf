@@ -1,0 +1,28 @@
+{
+  "version": "8a807b1606502af1043e8462406088afe1cdcb4052421dccb856f270e39149bb",
+  "pdf": "49200e45ee2c228b2e91b33b20c5826646b034ef2168519e7efde036c3661502",
+  "assets": [
+    "DMSans_400Regular.ttf",
+    "Lora_700Bold.ttf",
+    "app.js",
+    "apple-touch-icon.png",
+    "bunga.svg",
+    "cover.jpg",
+    "favicon-192.png",
+    "flip.js",
+    "index.html",
+    "kamus.wasm",
+    "logo-horizontal.png",
+    "pdfjs/pdf.min.mjs",
+    "pdfjs/pdf.worker.min.mjs",
+    "reader/cache.js",
+    "reader/gestures.js",
+    "reader/loader.js",
+    "reader/navigation.js",
+    "reader/offline.js",
+    "reader/renderer.js",
+    "reader/search.js",
+    "style.css",
+    "theme.js"
+  ]
+}
