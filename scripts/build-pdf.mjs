@@ -21,8 +21,8 @@ const outDir = path.resolve(opt("out", path.join(root, "out")));
 const typstBin = opt("typst", process.env.TYPST_BIN || "typst");
 
 // Huruf matematika unicode (mis. "𝘣𝘢𝘵𝘶") tidak punya glyph di font PDF -> NFKC
-// jadi huruf biasa; en dash disamakan jadi hyphen ASCII.
-const cleanText = (s) => (s || "").normalize("NFKC").replace(/\u2013/g, "-").trim();
+// jadi huruf biasa; en dash dan em dash disamakan jadi hyphen ASCII.
+const cleanText = (s) => (s || "").normalize("NFKC").replace(/[\u2013\u2014]/g, "-").trim();
 
 // Halaman kredit sengaja dikosongkan dari daftar per nama (keputusan Tuan):
 // daftar role-based dari API publik (/users/contributors, /users/verifiers,

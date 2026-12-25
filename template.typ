@@ -174,7 +174,7 @@
     ..data.groups.enumerate().map(((i, g)) => {
       let dest = destination(i)
       let names = g.entries.first().lemma
-      if g.entries.len() > 1 { names += "   –   " + g.entries.last().lemma }
+      if g.entries.len() > 1 { names += "   -   " + g.entries.last().lemma }
       (
         table.cell(inset: 0pt, link(dest, title(g.letter, if g.letter.len() > 1 {9pt} else {14.4pt}))),
         link(dest, text(size: 10.8pt, names)),

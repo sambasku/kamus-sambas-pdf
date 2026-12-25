@@ -55,7 +55,7 @@ for (let i = 0; i < columns.length; i += 2) {
   }
   for (const { first, g } of group) {
     if (!first) continue;
-    const last = g.entries.length > 1 ? "–" + g.entries.at(-1).lemma : "";
+    const last = g.entries.length > 1 ? "-" + g.entries.at(-1).lemma : "";
     const item = g.letter + g.entries[0].lemma + last + g.entries.length + num;
     assert.ok(compact(pages[1]).includes(compact(item)), `Indeks huruf ${g.letter} salah`);
   }

@@ -83,7 +83,7 @@ async function draw(page, direction = 0, drag) {
   current = page
   first = start
   last = end
-  $('#pages').textContent = pages.join('–') + ' / ' + pdf.numPages
+  $('#pages').textContent = pages.join('-') + ' / ' + pdf.numPages
   $('#prev').disabled = first === 1
   $('#next').disabled = last === pdf.numPages
   $('dialog a').href = link.href + '#page=' + current
