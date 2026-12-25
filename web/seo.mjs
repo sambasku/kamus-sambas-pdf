@@ -38,7 +38,8 @@ for (const {letter, entries} of data.groups) {
 <title>${title} | SambasKu</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${site + path}">
-<link rel="icon" href="/bunga.svg">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
 </head><body class="letter">
