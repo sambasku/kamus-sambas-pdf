@@ -13,3 +13,6 @@ awk 'BEGIN {print "&["}
 INDEX_RS="$tmp/index.rs" rustc --edition 2021 --target wasm32-unknown-unknown \
   --crate-type cdylib -C opt-level=z -C strip=symbols web/lib.rs -o site/kamus.wasm
 pdftoppm -singlefile -scale-to 850 -jpeg "$pdf" site/cover
+if [ -n "${KAMUS_DATA:-}" ]; then
+  node web/seo.mjs "$KAMUS_DATA" "$tmp/index.txt"
+fi

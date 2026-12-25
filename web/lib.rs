@@ -32,3 +32,13 @@ pub extern "C" fn read(letter: u32) {
         .map_or(1, |entry| entry.2);
     unsafe { show_page(page) };
 }
+
+// Sampul berdiri sendiri, lalu halaman genap di kiri dan ganjil di kanan.
+#[no_mangle]
+pub extern "C" fn first_page(page: u32, spread: bool) -> u32 {
+    if spread && page > 1 {
+        page & !1
+    } else {
+        page
+    }
+}

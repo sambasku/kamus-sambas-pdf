@@ -4,7 +4,7 @@
 // Output: out/data.json + out/Kamus-Bahasa-Sambas-v{N}.pdf (dikompilasi Typst)
 
 import { DatabaseSync } from "node:sqlite";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { render } from "./render.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -176,7 +176,11 @@ const payload = {
 console.log(
   `entri: ${list.length} | huruf: ${groups.length} | dataset: v${manifest.release_version}`,
 );
-render(payload, outDir, typstBin);
+if (process.argv.includes("--data-only")) {
+  writeFileSync(path.join(outDir, "data.json"), JSON.stringify(payload));
+} else {
+  render(payload, outDir, typstBin);
+}
 }
 
 main().catch((err) => {

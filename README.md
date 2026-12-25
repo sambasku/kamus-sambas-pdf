@@ -84,5 +84,13 @@ Setelah mengubah `web/lib.rs` atau mengganti PDF, pasang Poppler dan Rust,
 jalankan `rustup target add wasm32-unknown-unknown` sekali, lalu `npm run build:web`.
 Skrip mengambil sampul dari halaman pertama dan indeks dari halaman kedua.
 Rust/WASM menghitung jumlah entri dan menentukan halaman untuk setiap huruf.
-Browser menampilkan PDF dengan pembaca bawaannya. Jika WASM atau pembaca
-tertanam tidak tersedia, tombol baca mengarah langsung ke file PDF.
+PDF.js 5.4.624 di `site/pdfjs/` merender halaman dan membaca teks untuk pencarian
+lokal. Pencarian mencakup isi kamus tanpa sampul, indeks, kredit, kepala dan kaki
+halaman. Gunakan panah kiri/kanan atau usap layar untuk membalik halaman.
+Tautan Buka PDF tetap tersedia untuk pembaca bawaan browser.
+
+Untuk memperbarui indeks HTML, gunakan `KAMUS_DATA=out/data.json npm run build:web`
+setelah pembuatan PDF. Build memeriksa jumlah entri tiap huruf terhadap indeks
+PDF. Untuk mengekspor data saja dari SQLite dan manifest yang sesuai, gunakan
+`npm run build -- --data-only`. Alur rilis otomatis menyertakan halaman per
+huruf dan sitemap. Tema mengikuti perangkat sampai pengunjung memilih tema.
