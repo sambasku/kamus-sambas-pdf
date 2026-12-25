@@ -89,8 +89,6 @@ lokal. Pencarian mencakup isi kamus tanpa sampul, indeks, kredit, kepala dan kak
 halaman. Gunakan panah kiri/kanan atau usap layar untuk membalik halaman.
 Tautan Buka PDF tetap tersedia untuk pembaca bawaan browser.
 
-Untuk memperbarui indeks HTML, gunakan `KAMUS_DATA=out/data.json npm run build:web`
-setelah pembuatan PDF. Build memeriksa jumlah entri tiap huruf terhadap indeks
-PDF. Untuk mengekspor data saja dari SQLite dan manifest yang sesuai, gunakan
-`npm run build -- --data-only`. Alur rilis otomatis menyertakan halaman per
-huruf dan sitemap. Tema mengikuti perangkat sampai pengunjung memilih tema.
+Sitemap hanya memuat halaman buku dan PDF. URL alfabet lama dialihkan
+dengan HTTP 301 ke indeks sambasku.com melalui site/_redirects.
+Navigasi huruf dan pencarian tetap tersedia di pembaca tanpa URL lema.

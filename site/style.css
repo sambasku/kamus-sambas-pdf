@@ -86,25 +86,14 @@ form button:disabled{display:none}
 header img,figure img{height:auto}
 .theme{font:22px/1 Arial}
 header .theme{margin-left:auto;margin-right:10px}
-.letters{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #e5e2da}
-.letters a{justify-content:center;width:30px;height:32px;font-weight:bold;border-radius:6px}
-.letters a:hover,.letters [aria-current]{background:#122946;color:white}
-.letter h1{font-size:clamp(26px,4vw,38px);margin:30px 0 12px}
-.letter dl{columns:2 310px;column-gap:48px}
-.letter dl div{break-inside:avoid;padding:12px 0;border-bottom:1px solid #dedcd4}
-dt{font:bold 18px Lora,serif}
-dt small{display:inline;font:14px DM,sans-serif}
-dd{margin:5px 0;line-height:1.5}
-dd i{color:#805521}
-.letter footer{flex-wrap:wrap;gap:10px}
 :root[data-theme=dark]{color-scheme:dark;background:#101720}
 [data-theme=dark] :is(body,dialog){background:#101720;color:#edf2fa}
 [data-theme=dark] header img{filter:brightness(0) invert(1)}
 [data-theme=dark] :is(p,small,footer,form output){color:#becad8}
-[data-theme=dark] :is(em,strong,dd i){color:#efbf72}
-[data-theme=dark] :is(header,section,section a,.letters,.letter dl div){border-color:#344150}
+[data-theme=dark] :is(em,strong){color:#efbf72}
+[data-theme=dark] :is(header,section,section a){border-color:#344150}
 [data-theme=dark] :is(section a,form,select option){background:#202c3b;color:#edf2fa}
-[data-theme=dark] :is(#read,.letters a:hover,.letters [aria-current]){background:#efc47e;color:#111c2b}
+[data-theme=dark] #read{background:#efc47e;color:#111c2b}
 [data-theme=dark] #viewer{background:#080e15}
 [data-theme=dark] #book{box-shadow:0 3px #38404b,0 5px #262d36,0 10px 20px #0008}
 [data-theme=dark] .sheet:not([data-page="1"]) canvas,[data-theme=dark] .turn{filter:invert(.9) hue-rotate(180deg)}
@@ -116,7 +105,6 @@ dd i{color:#805521}
   nav button{min-width:30px}
   form output{font-size:11px}
   nav input[type=search]{font-size:16px}
-  .letters a{width:calc(9% - 3px)}
 }
 [data-theme=dark] form input{color:#f3f6fa}
 [data-theme=dark] form input::placeholder{color:#bcc9d7}
