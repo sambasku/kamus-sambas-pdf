@@ -79,6 +79,11 @@
   #stack(dir: ttb, spacing: 6.5pt,
     [
       #text(size: 11.8pt, font: serif, weight: "bold", fill: blue, e.lemma)
+      #let nums = e.at("contrib", default: ())
+      #if nums.len() > 0 {
+        h(1.4pt)
+        super(text(size: 7.1pt, fill: brass, nums.map(n => str(n)).join(",")))
+      }
       #for ipa in e.ipa { h(5pt); text(size: 9.6pt, style: "italic", fill: teal)[/#ipa/] }
       #if e.type != "" { h(5pt); caption([(#e.type)]) }
       #if e.usage.len() > 0 { h(5pt); caption([(#e.usage.join(", "))]) }
@@ -239,9 +244,25 @@
       #title("Kontributor", 21pt)
       #v(20pt)
       Disusun bersama warga Sambas
-      #for (i, name) in data.contributors.enumerate() [
-        #v(15pt)
-        #text(weight: "bold", fill: brass)[#(i+1).] #h(6pt) #text(weight: "bold", fill: blue, name)
+      #v(16pt)
+      #let credit-item(i, name) = [
+        #text(weight: "bold", fill: brass)[#(i + 1).]
+        #h(5pt)
+        #text(weight: "bold", fill: blue, name)
+      ]
+      #if data.contributorCount > 12 [
+        #set text(size: 9.3pt)
+        #grid(
+          columns: (1fr, 1fr),
+          column-gutter: 14pt,
+          row-gutter: 7pt,
+          ..data.contributors.enumerate().map(((i, name)) => credit-item(i, name)),
+        )
+      ] else [
+        #for (i, name) in data.contributors.enumerate() [
+          #v(12pt)
+          #credit-item(i, name)
+        ]
       ]
     ]
     #v(45pt)

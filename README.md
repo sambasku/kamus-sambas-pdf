@@ -16,11 +16,14 @@ dataset terbuka [sambasku/database](https://github.com/sambasku/database).
 - Per entri: lemma, ucap baca IPA (jika ada), varian kata, label pemakaian
   (kasar, informal, halus, dll), kelas kata, padanan Indonesia, definisi,
   dan contoh kalimat (jika ada)
-- Halaman kredit: satu baris kolektif "Warga Sambas" saja. Daftar nama per
-  user (API `/users/contributors`, `/users/verifiers`, `/about/team`)
-  sengaja tidak dipakai: semuanya role-based, bukan atribusi penyusun kamus,
-  dan masih berisi akun sistem/test. Diganti sumber nyata saat sqlite dataset
-  sudah ekspor atribusi per-entri (`created_by`)
+- Halaman kredit: nama unik dari kolom sqlite `contributor_name` (kata,
+  makna, terjemahan, contoh, varian, pelafalan yang tampil di PDF), diurut
+  abjad dan bernomor. Lemma menampilkan nomor itu sebagai superscript.
+  Dataset tanpa kolom itu, atau daftar kosong setelah saring `Anonim` /
+  `Pengimpor Data CSV`, fallback ke `Warga Sambas`. API
+  `/users/contributors`, `/users/verifiers`, `/about/team` tidak dipakai.
+  Nama tim dan verifikator menyusul setelah diekspor ke sqlite. Detail:
+  [`IMPLEMENT-CONTRIB-NAME.md`](IMPLEMENT-CONTRIB-NAME.md)
 
 ## Cara kerja
 
@@ -64,8 +67,8 @@ gunzip dataset/database.sqlite.gz
 
 # typst di PATH, atau arahkan TYPST_BIN
 npm run build
-# dengan halaman kontributor:
-node scripts/build-pdf.mjs --contributors https://api.sambasku.com/api/v1/users/contributors
+# kredit per nama dari sqlite contributor_name; lihat IMPLEMENT-CONTRIB-NAME.md
+# (jangan pakai API /users/contributors)
 ```
 
 Butuh Node >= 24 (`node:sqlite`) dan binary [Typst](https://github.com/typst/typst/releases).

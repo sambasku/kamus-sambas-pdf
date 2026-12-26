@@ -15,11 +15,13 @@ const pages = execFileSync("pdftotext", ["-raw", "-enc", "UTF-8", pdf, "-"], {
 const compact = s => s.replace(/\s/gu, "");
 const rows = data.groups.flatMap(g => g.entries.map((e, i) => ({ g, e, first: i === 0 })));
 const columns = data.columns;
-assert.equal(pages.length, Math.ceil(columns.length / 2) + 3, "Jumlah halaman tidak sesuai");
+const dictPages = Math.ceil(columns.length / 2);
+assert.ok(pages.length >= dictPages + 3, "Jumlah halaman tidak sesuai");
 assert.equal(rows.length, data.entryCount);
 
 function entry({ g, e, first }) {
-  const text = [first ? g.letter + g.entries.length + "entri" : "", e.lemma];
+  const nums = Array.isArray(e.contrib) ? e.contrib : [];
+  const text = [first ? g.letter + g.entries.length + "entri" : "", e.lemma + nums.join(",")];
   for (const ipa of e.ipa) text.push(`/${ipa}/`);
   if (e.type) text.push(`(${e.type})`);
   if (e.usage.length) text.push(`(${e.usage.join(", ")})`);
@@ -61,4 +63,8 @@ for (let i = 0; i < columns.length; i += 2) {
   }
 }
 assert.equal(cursor, rows.length);
+const creditText = compact(pages.slice(dictPages + 2).join(""));
+for (const name of data.contributors ?? []) {
+  assert.ok(creditText.includes(compact(name)), `Nama kontributor hilang di halaman kredit: ${name}`);
+}
 console.log(`PDF terverifikasi. ${cursor} entri, ${data.groups.length} kelompok, ${pages.length} halaman.`);

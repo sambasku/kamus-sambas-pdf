@@ -6,6 +6,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { render } from "./render.mjs";
+import { collectCredits } from "./credits.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,13 +24,6 @@ const typstBin = opt("typst", process.env.TYPST_BIN || "typst");
 // Huruf matematika unicode (mis. "𝘣𝘢𝘵𝘶") tidak punya glyph di font PDF -> NFKC
 // jadi huruf biasa; en dash dan em dash disamakan jadi hyphen ASCII.
 const cleanText = (s) => (s || "").normalize("NFKC").replace(/[\u2013\u2014]/g, "-").trim();
-
-// Halaman kredit sengaja dikosongkan dari daftar per nama (keputusan Tuan):
-// daftar role-based dari API publik (/users/contributors, /users/verifiers,
-// /about/team) bukan atribusi penyusun kamus ini dan masih berisi akun
-// sistem/test. Sekarang cuma satu baris kolektif. Ganti dengan sumber nyata
-// saat sqlite dataset sudah ekspor atribusi per-entri (created_by).
-const credits = { contributors: ["Warga Sambas"] };
 
 async function main() {
   // Cloudflare Pages (Git integration) menjalankan `npm run build` via
@@ -135,8 +129,13 @@ for (const r of senseRows) {
   for (const ex of examplesByMeaning.get(r.meaning_id) ?? []) e.examples.push(ex);
 }
 
+const kept = [...entries.entries()].filter(([, e]) => e.senses.length > 0);
+const credits = collectCredits(db, kept.map(([id]) => id));
 db.close();
-const list = [...entries.values()].filter((e) => e.senses.length > 0);
+const list = kept.map(([id, e]) => ({
+  ...e,
+  contrib: credits.fallback ? [] : (credits.contribByWord[id] ?? []),
+}));
 
 // Urut abjad: lowercase, buang diakritik + apostrof (glottal stop Sambas)
 const fold = (s) =>
@@ -174,7 +173,7 @@ const payload = {
   groups,
 };
 console.log(
-  `entri: ${list.length} | huruf: ${groups.length} | dataset: v${manifest.release_version}`,
+  `entri: ${list.length} | huruf: ${groups.length} | kontributor: ${credits.contributorCount} | dataset: v${manifest.release_version}`,
 );
 if (process.argv.includes("--data-only")) {
   writeFileSync(path.join(outDir, "data.json"), JSON.stringify(payload));
