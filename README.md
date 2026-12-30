@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="sambasku-v2.svg" alt="SambasKu" width="160" />
+</p>
+
 # Kamus Bahasa Sambas - Kamus Dwibahasa Sambas Indonesia (PDF)
 
 Kamus Bahasa Sambas bentuk PDF: kata, peribahasa, ungkapan, dan idiom Bahasa
